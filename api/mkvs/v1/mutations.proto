@@ -1,0 +1,25 @@
+syntax = "proto3";
+package mkvs.v1;
+
+option go_package = "github.com/kczapla/mkvsv1";
+
+service MutationsService {
+    rpc Put(PutRequest) returns (PutResponse) {}
+    rpc Get(GetRequest) returns (GetResponse) {}
+}
+
+message PutRequest {
+    bytes key = 1;
+    bytes value = 2;
+}
+
+message PutResponse {}
+
+message GetRequest {
+    bytes key = 1;
+}
+
+message GetResponse {
+    bytes key = 1;
+    bytes value = 2;
+}
